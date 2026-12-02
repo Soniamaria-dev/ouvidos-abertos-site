@@ -22,3 +22,20 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Banco de dados
+banco.db
+*.db
+*-wal
+*-shm
+
+# Arquivos de ambiente
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
