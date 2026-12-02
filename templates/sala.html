@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de Conversa | Ouvidos Abertos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f7f6;
+            color: #263b3b;
+        }
+
+        header {
+            background: #286b68;
+            color: white;
+            padding: 18px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .informacoes, .chat, .seguranca {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .informacoes {
+            text-align: center;
+        }
+
+        #status {
+            color: #286b68;
+            font-weight: bold;
+        }
+
+        #mensagens {
+            height: 350px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f2f7f6;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .mensagem {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            max-width: 80%;
+            overflow-wrap: anywhere;
+        }
+
+        .minha {
+            background: #d3ebe5;
+            margin-left: auto;
+        }
+
+        .outra {
+            background: #e5e5e5;
+            margin-right: auto;
+        }
+
+        .sistema {
+            background: #fff0c9;
+            margin: 12px auto;
+            text-align: center;
+            max-width: 95%;
+        }
+
+        .autor {
+            font-size: 12px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .campo {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #286b68;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d514f;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #encerrar {
+            background: #a83c3c;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .seguranca {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: #286b68;
+            color: white;
+        }
+
+        @media (max-width: 550px) {
+            .campo {
+                flex-direction: column;
+            }
+
+            .campo button {
+                width: 100%;
+            }
+
+            #mensagens {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Ouvidos Abertos</h1>
+    <p>Um espaço de escuta, respeito e acolhimento.</p>
+</header>
+
+<main>
+
+    <section class="informacoes">
+        <h2>Sala de Conversa</h2>
+
+        <p>
+            Você está participando como:
+            <strong>
+                {{ "Estudante" if papel == "estudante" else "Ouvinte" }}
+            </strong>
+        </p>
+
+        <p>Seu código anônimo: {{ apelido }}</p>
+
+        <p id="status">Procurando uma conexão...</p>
+    </section>
+
+    <section class="chat">
+        <div id="mensagens" aria-live="polite">
+            <p id="mensagem-inicial">
+                Aguarde enquanto procuramos alguém para conversar.
+            </p>
+        </div>
+
+        <form id="form-mensagem">
+            <div class="campo">
+                <input
+                    type="text"
+                    id="texto"
+                    placeholder="Digite sua mensagem..."
+                    maxlength="{{ max_caracteres }}"
+                    autocomplete="off"
+                    disabled
+                    required
+                >
+
+                <button type="submit" id="enviar" disabled>
+                    Enviar
+                </button>
+            </div>
+        </form>
+
+        <button id="encerrar" type="button">
+            Encerrar conversa
+        </button>
+    </section>
+
+    <section class="seguranca">
+        <h3>Cuide da sua segurança</h3>
+
+        <p>
+            Não compartilhe seu nome, endereço, telefone ou outras
+            informações pessoais. Respeite o outro participante
+            e converse sem julgamentos.
+        </p>
+
+        <p>
+            Se precisar de apoio emocional, o CVV atende gratuitamente
+            pelo telefone 188, 24 horas por dia.
+        </p>
+    </section>
+
+    <section id="avaliacao" hidden>
+        <h2>Como foi sua experiência?</h2>
+        <p>Esta conversa ajudou você?</p>
+
+        <button type="button" data-ajudou="true">Sim</button>
+        <button type="button" data-ajudou="false">Não</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>Ouvidos Abertos — Você merece ser ouvido!</p>
+</footer>
+
+<script src="{{ url_for('static', filename='sala.js') }}"></script>
+
+</body>
+</html>

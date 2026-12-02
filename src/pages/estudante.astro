@@ -1,0 +1,152 @@
+
+---
+const titulo = "Área do Estudante | Ouvidos Abertos";
+---
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+</head>
+
+<body>
+    <header>
+        <h1>Ouvidos Abertos</h1>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/sobre">Sobre</a>
+            <a href="/como-funciona">Como Funciona</a>
+            <a href="/privacidade">Privacidade</a>
+            <a href="/escolher">Escolher</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="boas-vindas">
+            <h2>Você não precisa passar por tudo sozinho!</h2>
+
+            <p>
+                Seja bem-vindo ao Ouvidos Abertos! Este é um espaço
+                criado para você conversar, compartilhar seus sentimentos
+                e ser ouvido com respeito, empatia e sem julgamentos.
+            </p>
+
+            <h3>Como podemos ajudar?</h3>
+
+            <p>
+                Aqui, você poderá conversar anonimamente com uma pessoa
+                voluntária que estará disponível para ouvir você.
+                Não precisa ter vergonha de falar sobre o que sente.
+            </p>
+        </section>
+
+        <section class="orientacoes">
+            <h2>Antes de começar, saiba que:</h2>
+
+            <ul>
+                <li>Você não precisa informar seu nome ou matrícula.</li>
+                <li>Você pode compartilhar seus sentimentos livremente.</li>
+                <li>O respeito e a empatia são fundamentais.</li>
+                <li>Você pode encerrar a conversa quando desejar.</li>
+                <li>Suas mensagens são tratadas conforme as regras de privacidade da plataforma.</li>
+            </ul>
+        </section>
+
+        <section class="iniciar">
+            <h2>Está pronto para conversar?</h2>
+
+            <p>
+                Clique no botão abaixo para entrar na fila e aguardar
+                uma pessoa ouvinte disponível.
+            </p>
+
+            <form action="/entrar" method="POST">
+                <input type="hidden" name="papel" value="estudante" />
+                <button type="submit">Quero conversar</button>
+            </form>
+
+            <a href="/escolher">Voltar</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ouvidos Abertos — Você merece ser ouvido!</p>
+    </footer>
+</body>
+</html>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f2f7f6;
+        color: #263b3b;
+    }
+
+    header {
+        background-color: #286b68;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+
+    main {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    section {
+        background-color: white;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+
+    h2 {
+        color: #286b68;
+    }
+
+    li {
+        margin-bottom: 12px;
+    }
+
+    button {
+        background-color: #286b68;
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: #1d514f;
+    }
+
+    .iniciar {
+        text-align: center;
+    }
+
+    .iniciar a {
+        display: block;
+        margin-top: 20px;
+        color: #286b68;
+    }
+
+    footer {
+        background-color: #286b68;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+</style>

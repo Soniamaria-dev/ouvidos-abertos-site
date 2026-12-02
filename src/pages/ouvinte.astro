@@ -1,0 +1,150 @@
+
+---
+const titulo = "Área do Ouvinte | Ouvidos Abertos";
+---
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+</head>
+
+<body>
+    <header>
+        <h1>Ouvidos Abertos</h1>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/sobre">Sobre</a>
+            <a href="/como-funciona">Como Funciona</a>
+            <a href="/privacidade">Privacidade</a>
+            <a href="/escolher">Escolher</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="boas-vindas">
+            <h2>Seja bem-vindo, ouvinte!</h2>
+
+            <p>
+                Sua presença pode fazer a diferença na vida de alguém.
+                Aqui, você terá a oportunidade de ouvir, acolher e oferecer
+                apoio a estudantes que precisam conversar.
+            </p>
+
+            <h3>Qual é o seu papel?</h3>
+
+            <p>
+                Como ouvinte, sua função é oferecer uma escuta respeitosa,
+                sem julgamentos e com empatia. Não é necessário ter todas
+                as respostas: às vezes, ouvir já é muito importante.
+            </p>
+        </section>
+
+        <section class="orientacoes">
+            <h2>Antes de começar, lembre-se:</h2>
+
+            <ul>
+                <li>Respeite a privacidade do estudante.</li>
+                <li>Escute com atenção e empatia.</li>
+                <li>Não julgue nem critique o que for compartilhado.</li>
+                <li>Não prometa resolver todos os problemas.</li>
+                <li>Em situações de risco, siga as orientações de segurança da plataforma.</li>
+            </ul>
+        </section>
+
+        <section class="iniciar">
+            <h2>Está pronto para acolher?</h2>
+            <p>
+                Clique no botão abaixo para entrar na fila e aguardar
+                uma conexão com um estudante.
+            </p>
+
+            <form action="/entrar" method="POST">
+                <input type="hidden" name="papel" value="ouvinte" />
+                <button type="submit">Começar a acolher</button>
+            </form>
+
+            <a href="/escolher">Voltar</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ouvidos Abertos — Um espaço de escuta, respeito e acolhimento.</p>
+    </footer>
+</body>
+</html>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f2f7f6;
+        color: #263b3b;
+    }
+
+    header {
+        background-color: #286b68;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+
+    main {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    section {
+        background-color: white;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+
+    h2 {
+        color: #286b68;
+    }
+
+    li {
+        margin-bottom: 12px;
+    }
+
+    button {
+        background-color: #286b68;
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: #1d514f;
+    }
+
+    .iniciar {
+        text-align: center;
+    }
+
+    .iniciar a {
+        display: block;
+        margin-top: 20px;
+        color: #286b68;
+    }
+
+    footer {
+        background-color: #286b68;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+</style>
