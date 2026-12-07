@@ -1,4 +1,3 @@
-
 """Ouvidos Abertos - Servidor Flask"""
 
 import os
@@ -151,9 +150,11 @@ def api_enviar():
     )
 
     if analise["risco"]:
-        return jsonify(
-            ok=True,
-            alerta=moderacao.CVV_TEXTO
+        # Salva o aviso do CVV no banco como mensagem do sistema
+        db.salvar_mensagem(
+            eu["conversa_id"], 
+            "sistema", 
+            "⚠️ " + moderacao.CVV_TEXTO
         )
 
     return jsonify(ok=True)

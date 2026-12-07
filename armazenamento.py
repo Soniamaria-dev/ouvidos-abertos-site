@@ -1,4 +1,3 @@
-
 import os
 import sqlite3
 import uuid
@@ -107,8 +106,6 @@ def entrar_fila(papel):
     try:
         banco.execute("BEGIN IMMEDIATE")
 
-        # Procura a pessoa mais antiga que está aguardando
-        # e possui o papel oposto.
         outro_papel = (
             "ouvinte" if papel == "estudante" else "estudante"
         )
@@ -142,6 +139,13 @@ def entrar_fila(papel):
                 WHERE id = ?
             """, (conversa_id, aguardando["id"]))
 
+            # ADICIONA O PARTICIPANTE "SISTEMA" NA CONVERSA
+            banco.execute("""
+                INSERT INTO participantes
+                    (id, papel, conversa_id, criado_em)
+                VALUES ('sistema', 'sistema', ?, ?)
+            """, (conversa_id, agora))
+
             banco.commit()
 
             return {
@@ -150,7 +154,6 @@ def entrar_fila(papel):
                 "status": "ativa"
             }
 
-        # Se não houver ninguém disponível, entra na fila.
         banco.execute("""
             INSERT INTO participantes
                 (id, papel, conversa_id, criado_em)
@@ -242,19 +245,13 @@ def salvar_mensagem(conversa_id, participante_id, texto):
 
 def obter_mensagens(conversa_id, participante_id, depois_de=0):
     with conectar() as banco:
-        participante = banco.execute("""
-            SELECT id, papel
-            FROM participantes
-            WHERE id = ? AND conversa_id = ?
-        """, (participante_id, conversa_id)).fetchone()
-
         conversa = banco.execute("""
             SELECT id
             FROM conversas
             WHERE id = ? AND status = 'ativa'
         """, (conversa_id,)).fetchone()
 
-        if not participante or not conversa:
+        if not conversa:
             raise ValueError("Acesso à conversa não permitido.")
 
         mensagens = banco.execute("""
@@ -262,9 +259,12 @@ def obter_mensagens(conversa_id, participante_id, depois_de=0):
                 mensagens.id,
                 mensagens.participante_id,
                 mensagens.conteudo,
-                participantes.papel AS autor
+                CASE 
+                    WHEN mensagens.participante_id = 'sistema' THEN 'sistema'
+                    ELSE participantes.papel 
+                END AS autor
             FROM mensagens
-            JOIN participantes
+            LEFT JOIN participantes 
                 ON participantes.id = mensagens.participante_id
             WHERE mensagens.conversa_id = ?
               AND mensagens.id > ?

@@ -8,7 +8,7 @@
         .chat-container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         #status { text-align: center; font-weight: bold; color: #286b68; margin-bottom: 15px; }
         
-        /* A caixa principal que segura as mensagens */
+        /* Área de mensagens */
         #mensagens { 
             height: 400px; 
             overflow-y: auto; 
@@ -22,68 +22,55 @@
             background: #fafafa; 
         }
         
-        /* O bloco da mensagem (Nome + Texto) */
-        .mensagem { 
-            display: flex; 
-            flex-direction: column; 
-            max-width: 80%; 
-        }
-        
-        /* FORÇANDO O ALINHAMENTO (A prova de falhas) */
-        .mensagem.minha { 
-            align-self: flex-end !important; /* Joga o bloco todo para a direita */
-            align-items: flex-end !important; /* Alinha o texto e o nome à direita */
-        }
-        
-        .mensagem.outra { 
-            align-self: flex-start !important; /* Joga o bloco todo para a esquerda */
-            align-items: flex-start !important; /* Alinha o texto e o nome à esquerda */
-        }
-        
-        .mensagem.sistema { 
-            align-self: center !important; 
-            align-items: center !important; 
-            max-width: 100%; 
-        }
+        /* Estrutura de cada mensagem */
+        .mensagem { display: flex; flex-direction: column; max-width: 85%; }
+        .mensagem.minha { align-self: flex-end !important; align-items: flex-end !important; }
+        .mensagem.outra { align-self: flex-start !important; align-items: flex-start !important; }
+        .mensagem.sistema { align-self: center !important; align-items: center !important; max-width: 100%; }
         
         /* Nome do autor */
         .autor { font-size: 0.75em; margin-bottom: 4px; font-weight: bold; color: #666; }
         .mensagem.minha .autor { color: #1d514f; }
         
         /* Balão de texto */
-        .texto { 
-            padding: 10px 14px; 
-            border-radius: 12px; 
-            word-wrap: break-word; 
-            line-height: 1.4; 
-            display: inline-block; /* Garante que o balão não estique à toa */
-        }
-        
-        .mensagem.minha .texto { 
-            background: #286b68; 
-            color: white; 
-            border-bottom-right-radius: 0; 
-        }
-        .mensagem.outra .texto { 
-            background: #e0e0e0; 
-            color: #333; 
-            border-bottom-left-radius: 0; 
-        }
-        .mensagem.sistema .texto { 
-            background: #ffeeba; 
-            color: #856404; 
-            font-size: 0.9em; 
-            border-radius: 8px; 
-            text-align: center; 
-        }
+        .texto { padding: 10px 14px; border-radius: 12px; word-wrap: break-word; line-height: 1.4; display: inline-block; }
+        .mensagem.minha .texto { background: #286b68; color: white; border-bottom-right-radius: 0; }
+        .mensagem.outra .texto { background: #e0e0e0; color: #333; border-bottom-left-radius: 0; }
+        .mensagem.sistema .texto { background: #ffeeba; color: #856404; font-size: 0.9em; border-radius: 8px; text-align: center; }
 
         /* Formulário */
         #form-mensagem { display: flex; gap: 10px; }
         #texto { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
         button { padding: 12px 20px; background: #286b68; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
         button:disabled { background: #ccc; cursor: not-allowed; }
+        
         #encerrar { background: #d9534f; margin-top: 15px; width: 100%; }
         #avaliacao { margin-top: 20px; text-align: center; padding: 15px; background: #eef5f4; border-radius: 8px; }
+
+        /* ESTILO DO BOTÃO DE VOLTAR */
+        .btn-voltar {
+            display: block;
+            text-align: center;
+            background-color: #e0e0e0;
+            color: #333;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .btn-voltar:hover { background-color: #ccc; }
+
+        /* --- CÓDIGO RESPONSIVO PARA CELULAR --- */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .chat-container { padding: 10px; height: 90vh; display: flex; flex-direction: column; }
+            #mensagens { height: auto; flex: 1; }
+            #form-mensagem { flex-direction: column; gap: 8px; }
+            #texto, #enviar, #encerrar, .btn-voltar { width: 100%; box-sizing: border-box; }
+            .mensagem { max-width: 95%; }
+        }
     </style>
 </head>
 <body data-papel="{{ papel }}">
@@ -104,6 +91,10 @@
         </form>
 
         <button id="encerrar">Encerrar Conversa</button>
+
+        <!-- BOTÃO DE VOLTAR ADICIONADO AQUI -->
+        <!-- Lembre-se de trocar o link abaixo para o link da sua porta 4321 no Codespaces -->
+        <a href="https://improved-trout-q75p4p9j6p9x39w7g-4321.app.github.dev/" class="btn-voltar">Voltar ao Início</a>
 
         <div id="avaliacao" hidden>
             <h2>Esta conversa ajudou você?</h2>

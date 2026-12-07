@@ -1,4 +1,3 @@
-
 <html lang="pt-BR">
 	<head>
 		<meta charset="utf-8" />
@@ -21,7 +20,7 @@
 		</header>
 
 		<main>
-			<section>
+			<section class="intro">
 				<h1>Sobre o Ouvidos Abertos</h1>
 				<p>
 					O Ouvidos Abertos é um projeto desenvolvido para oferecer
@@ -56,40 +55,46 @@
 				</p>
 			</section>
 
-			<section>
+			<section id="valores">
 				<h2>Nossos Valores</h2>
-				<ul>
-					<li>
+				
+				<div class="grid-valores">
+					<div class="valor-card">
 						<h3>Respeito e empatia</h3>
 						<p>
 							Valorizar os sentimentos de cada pessoa,
 							ouvindo sem julgamentos e tratando todos
 							com respeito.
 						</p>
-					</li>
-					<li>
+					</div>
+					
+					<div class="valor-card">
 						<h3>Anonimato e privacidade</h3>
 						<p>
 							Proteger a identidade dos participantes
 							e preservar a privacidade das conversas.
 						</p>
-					</li>
-					<li>
+						<!-- BOTÃO ADICIONADO AQUI -->
+						<a href="/privacidade" class="btn-secundario">Saiba mais</a>
+					</div>
+					
+					<div class="valor-card">
 						<h3>Acolhimento e solidariedade</h3>
 						<p>
 							Incentivar a ajuda entre estudantes,
 							promovendo a escuta e o apoio mútuo.
 						</p>
-					</li>
-					<li>
+					</div>
+					
+					<div class="valor-card">
 						<h3>Segurança e responsabilidade</h3>
 						<p>
 							Utilizar a tecnologia de forma responsável,
 							com mecanismos de proteção e orientação
 							para situações de risco.
 						</p>
-					</li>
-				</ul>
+					</div>
+				</div>
 			</section>
 		</main>
 
@@ -98,3 +103,207 @@
 		</footer>
 	</body>
 </html>
+
+<style>
+	/* --- ESTILOS GLOBAIS --- */
+	body {
+		margin: 0;
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		background-color: #f2f7f6;
+		color: #263b3b;
+		line-height: 1.6;
+	}
+
+	/* --- CABEÇALHO --- */
+	header {
+		background-color: #286b68;
+		color: white;
+		padding: 20px 40px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+	}
+
+	header strong {
+		font-size: 24px;
+		letter-spacing: 0.5px;
+	}
+
+	nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		gap: 20px;
+	}
+
+	nav a {
+		color: white;
+		text-decoration: none;
+		font-weight: 500;
+		transition: opacity 0.3s;
+	}
+
+	nav a:hover {
+		opacity: 0.8;
+		text-decoration: underline;
+	}
+
+	/* --- CONTEÚDO PRINCIPAL --- */
+	main {
+		max-width: 900px;
+		margin: 40px auto;
+		padding: 0 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 30px;
+	}
+
+	section {
+		background-color: white;
+		padding: 40px;
+		border-radius: 12px;
+		box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+	}
+
+	.intro {
+		border-top: 5px solid #286b68;
+	}
+
+	h1 {
+		font-size: 32px;
+		color: #1d514f;
+		margin-top: 0;
+		margin-bottom: 20px;
+		line-height: 1.3;
+	}
+
+	h2 {
+		color: #286b68;
+		margin-top: 0;
+		font-size: 24px;
+		border-bottom: 2px solid #eef5f4;
+		padding-bottom: 10px;
+		margin-bottom: 20px;
+	}
+
+	p {
+		font-size: 17px;
+		margin-bottom: 15px;
+	}
+
+	/* --- ESTILOS DA SEÇÃO DE VALORES --- */
+	.grid-valores {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px;
+		margin-top: 20px;
+	}
+
+	.valor-card {
+		background-color: #f8fbfb;
+		border: 1px solid #e1eceb;
+		border-left: 4px solid #286b68;
+		padding: 20px;
+		border-radius: 8px;
+		transition: transform 0.2s, box-shadow 0.2s;
+		display: flex;
+		flex-direction: column; /* Para alinhar o botão no fundo */
+	}
+
+	.valor-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+	}
+
+	.valor-card h3 {
+		color: #1d514f;
+		margin-top: 0;
+		margin-bottom: 10px;
+		font-size: 18px;
+	}
+
+	.valor-card p {
+		font-size: 15px;
+		margin-bottom: 0;
+		color: #4a5c5c;
+		flex-grow: 1; /* Faz o texto empurrar o botão para baixo */
+	}
+
+	/* --- BOTÃO PEQUENO NO CARTÃO --- */
+	.btn-secundario {
+		display: inline-block;
+		background-color: transparent;
+		color: #286b68;
+		text-decoration: none;
+		padding: 6px 12px;
+		border: 2px solid #286b68;
+		border-radius: 6px;
+		font-weight: bold;
+		font-size: 13px;
+		margin-top: 15px;
+		align-self: flex-start; /* Não deixa o botão esticar a largura toda */
+		transition: all 0.3s ease;
+	}
+
+	.btn-secundario:hover {
+		background-color: #286b68;
+		color: white;
+	}
+
+	/* --- RODAPÉ --- */
+	footer {
+		background-color: #286b68;
+		color: white;
+		text-align: center;
+		padding: 30px 20px;
+		margin-top: 60px;
+	}
+
+	footer p {
+		margin: 5px 0;
+		font-size: 14px;
+		opacity: 0.9;
+	}
+
+	/* --- RESPONSIVIDADE (CELULAR) --- */
+	@media (max-width: 768px) {
+		header {
+			flex-direction: column;
+			padding: 20px;
+			gap: 15px;
+		}
+
+		nav ul {
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 15px;
+		}
+
+		main {
+			margin: 20px auto;
+			gap: 20px;
+		}
+
+		section {
+			padding: 25px 20px;
+		}
+
+		h1 {
+			font-size: 26px;
+		}
+
+		h2 {
+			font-size: 20px;
+		}
+
+		p {
+			font-size: 16px;
+		}
+
+		.grid-valores {
+			grid-template-columns: 1fr; 
+		}
+	}
+</style>

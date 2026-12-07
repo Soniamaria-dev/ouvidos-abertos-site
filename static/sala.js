@@ -11,12 +11,18 @@ const meuPapel = document.body.dataset.papel;
 let ultimaMensagem = 0;
 let conversaAtiva = false;
 let finalizada = false;
+let buscandoEstado = false;
 
 function adicionarMensagem(mensagem) {
+    // Impede que a mensagem seja duplicada na tela
+    if (document.getElementById("msg-" + mensagem.id)) {
+        return; 
+    }
+
     const elemento = document.createElement("div");
+    elemento.id = "msg-" + mensagem.id;
     elemento.classList.add("mensagem");
 
-    // Define o alinhamento (minha = direita, outra = esquerda)
     if (mensagem.autor === "sistema") {
         elemento.classList.add("sistema");
     } else if (mensagem.autor === meuPapel) {
@@ -25,7 +31,6 @@ function adicionarMensagem(mensagem) {
         elemento.classList.add("outra");
     }
 
-    // Define o NOME de quem enviou
     const autor = document.createElement("span");
     autor.classList.add("autor");
 
@@ -34,13 +39,10 @@ function adicionarMensagem(mensagem) {
     } else if (mensagem.autor === meuPapel) {
         autor.textContent = "Você";
     } else {
-        // Pega a palavra "estudante" ou "ouvinte", deixa a primeira letra maiúscula
-        // e exibe. Isso evita que caia no "Participante" por erro de digitação.
         const nomeFormatado = mensagem.autor.charAt(0).toUpperCase() + mensagem.autor.slice(1);
         autor.textContent = nomeFormatado;
     }
 
-    // Cria a bolha da mensagem
     const texto = document.createElement("div");
     texto.classList.add("texto");
     texto.textContent = mensagem.texto;
@@ -53,7 +55,9 @@ function adicionarMensagem(mensagem) {
 }
 
 async function verificarEstado() {
-    if (finalizada) return;
+    if (finalizada || buscandoEstado) return;
+    
+    buscandoEstado = true;
 
     try {
         const resposta = await fetch(
@@ -98,6 +102,8 @@ async function verificarEstado() {
 
     } catch (erro) {
         statusChat.textContent = "Não foi possível atualizar a conversa. Tentando novamente...";
+    } finally {
+        buscandoEstado = false;
     }
 }
 
@@ -120,13 +126,13 @@ formulario.addEventListener("submit", async function(evento) {
 
         if (!resposta.ok) {
             alert(dados.erro || "Não foi possível enviar a mensagem.");
-            if (dados.alerta) alert(dados.alerta);
             if (dados.encerrada) finalizarInterface("A conversa foi encerrada.");
             return;
         }
 
         campoTexto.value = "";
-        if (dados.alerta) alert(dados.alerta);
+
+        // A mensagem de risco agora é salva no banco e puxada automaticamente
         await verificarEstado();
 
     } catch (erro) {
