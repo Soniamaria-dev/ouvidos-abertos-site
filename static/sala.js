@@ -185,3 +185,12 @@ avaliacao.querySelectorAll("button").forEach(botao => {
 
 verificarEstado();
 setInterval(verificarEstado, 1500);
+
+// Verifica a conversa a cada 1,5 segundo.
+verificarEstado();
+setInterval(verificarEstado, 1500);
+
+// AVISA O SERVIDOR QUANDO A ABA FOR FECHADA
+window.addEventListener('beforeunload', function () {
+    navigator.sendBeacon('/api/encerrar');
+});

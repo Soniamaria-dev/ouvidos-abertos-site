@@ -87,6 +87,9 @@ def api_estado():
     if not eu:
         return jsonify(status="expirada")
 
+    # ATUALIZA O BATIMENTO CARDÍACO DO USUÁRIO
+    db.atualizar_acesso(eu["id"])
+
     conversa_id = eu["conversa_id"]
 
     if not conversa_id:
